@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HYDRA UNLOCK | Payjoy, DIMO, MDM Motorola & Conta Google Samsung</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Orbitron (Tech/Gamer) + Inter (Leitura nítida) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Configuração personalizada do Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Orbitron', 'sans-serif'],
+                    },
+                    colors: {
+                        hydra: {
+                            bg: '#050806',
+                            card: '#0d1410',
+                            cardHover: '#131f18',
+                            neon: '#00ff41',
+                            emerald: '#00c832',
+                            darkGreen: '#032b0e',
+                            border: '#1a3824'
+                        }
+                    },
+                    boxShadow: {
+                        'neon': '0 0 18px rgba(0, 255, 65, 0.35)',
+                        'neon-sm': '0 0 10px rgba(0, 255, 65, 0.25)',
+                        'neon-strong': '0 0 28px rgba(0, 255, 65, 0.55)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #050806;
+            color: #f0fdf4;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(0, 255, 65, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 65%, rgba(0, 200, 50, 0.06) 0%, transparent 45%),
+                linear-gradient(to right, rgba(0, 255, 65, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 255, 65, 0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+            overflow-x: hidden;
+        }
+
+        @keyframes dataFlow {
+            0% { stroke-dashoffset: 24; }
+            100% { stroke-dashoffset: 0; }
+        }
+        .animate-data-flow {
+            stroke-dasharray: 6 6;
+            animation: dataFlow 1s linear infinite;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050806;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1a3824;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00c832;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-hydra-neon selection:text-black">
+
+    <!-- ================= NOTIFICAÇÃO FLUTUANTE (TOAST) ================= -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-hydra-card border border-hydra-neon text-white px-5 py-3.5 rounded-xl shadow-neon flex items-center gap-3">
+            <i id="toast-icon" class="fa-solid fa-circle-check text-hydra-neon text-xl"></i>
+            <div>
+                <p id="toast-title" class="font-bold text-sm text-hydra-neon">Sucesso</p>
+                <p id="toast-msg" class="text-xs text-gray-300">Ação concluída.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= NAVBAR ================= -->
+    <header class="sticky top-0 z-40 bg-hydra-bg/95 backdrop-blur-md border-b border-hydra-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Logo HYDRA UNLOCK -->
+                <a href="#" class="flex items-center gap-3 group shrink-0">
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-hydra-darkGreen border border-hydra-neon/80 flex items-center justify-center shadow-neon-sm group-hover:shadow-neon transition-all overflow-hidden p-0.5">
+                        <img src="Gemini_Generated_Image_fce94rfce94rfce9.png" alt="Logo HYDRA UNLOCK" class="w-full h-full object-contain rounded-full" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <!-- Fallback SVG Caveira + Tentáculos Verdes -->
+                        <svg style="display:none;" class="w-8 h-8 text-hydra-neon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="32" cy="32" r="29" stroke="currentColor" stroke-width="2.5" fill="#032b0e"/>
+                            <path d="M22 25C22 19 26.5 15 32 15C37.5 15 42 19 42 25C42 28.5 40 31 38 32.5V36H26V32.5C24 31 22 28.5 22 25Z" fill="#ffffff"/>
+                            <circle cx="28" cy="25" r="2.5" fill="#050806"/>
+                            <circle cx="36" cy="25" r="2.5" fill="#050806"/>
+                            <path d="M25 38C18 39 14 44 17 48M39 38C46 39 50 44 47 48M28 39C24 44 21 50 25 53M36 39C40 44 43 50 39 53M32 39V54" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-display font-black text-lg sm:text-2xl tracking-wider text-white block leading-none">
+                            HYDRA <span class="text-hydra-neon">UNLOCK</span>
+                        </span>
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-gray-400 font-semibold">Soluções Remotas</span>
+                    </div>
+                </a>
+
+                <!-- Links Desktop -->
+                <nav class="hidden xl:flex items-center gap-5 text-xs font-semibold uppercase tracking-wider text-gray-300">
+                    <a href="#payjoy" class="hover:text-hydra-neon transition-colors">Payjoy</a>
+                    <a href="#dimo" class="hover:text-hydra-neon transition-colors">DIMO</a>
+                    <a href="#mdm-motorola" class="hover:text-hydra-neon transition-colors">MDM Motorola</a>
+                    <a href="#conta-google-samsung" class="hover:text-hydra-neon transition-colors">Conta Google Samsung</a>
+                    <a href="#requisitos" class="hover:text-hydra-neon transition-colors">Requisitos</a>
+                    <a href="#referencias" class="hover:text-hydra-neon transition-colors">Referências</a>
+                </nav>
+
+                <!-- Botões Ação Navbar -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button onclick="toggleAdminModal()" title="Configurar WhatsApp e Canal YouTube" class="p-2.5 rounded-xl bg-hydra-card border border-hydra-border text-gray-400 hover:text-hydra-neon hover:border-hydra-neon transition-all">
+                        <i class="fa-solid fa-gear"></i>
+                    </button>
+                    <a href="#agendar" class="hidden sm:inline-flex items-center gap-2 bg-hydra-neon hover:bg-hydra-emerald text-black font-bold text-sm px-4 py-2.5 rounded-xl shadow-neon-sm hover:shadow-neon transition-all">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>Solicitar Serviço</span>
+                    </a>
+                    <button id="mobile-menu-btn" class="xl:hidden p-2.5 rounded-xl bg-hydra-card border border-hydra-border text-white">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden xl:hidden bg-hydra-card border-b border-hydra-border px-4 pt-2 pb-5 space-y-1.5">
+            <a href="#payjoy" class="mobile-nav-link block py-2.5 px-3 rounded-lg hover:bg-hydra-darkGreen text-gray-200 font-medium">1. Payjoy (Realme, Infinix, Motorola, Oppo/TCL)</a>
+            <a href="#dimo" class="mobile-nav-link block py-2.5 px-3 rounded-lg hover:bg-hydra-darkGreen text-gray-200 font-medium">2. DIMO (Definitivo e Parcial)</a>
+            <a href="#mdm-motorola" class="mobile-nav-link block py-2.5 px-3 rounded-lg hover:bg-hydra-darkGreen text-gray-200 font-medium">3. MDM Tela Branca Motorola</a>
+            <a href="#conta-google-samsung" class="mobile-nav-link block py-2.5 px-3 rounded-lg hover:bg-hydra-darkGreen text-gray-200 font-medium">4. Conta Google Samsung</a>
+            <a href="#requisitos" class="mobile-nav-link block py-2.5 px-3 rounded-lg hover:bg-hydra-darkGreen text-gray-200 font-medium">5. Requisitos e Regras</a>
+            <a href="#referencias" class="mobile-nav-link block py-2.5 px-3 rounded-lg hover:bg-hydra-darkGreen text-gray-200 font-medium">6. Referências de Clientes</a>
+            <a href="#agendar" class="mobile-nav-link mt-2 w-full flex items-center justify-center gap-2 bg-hydra-neon text-black font-bold py-3 rounded-xl">
+                <i class="fa-brands fa-whatsapp"></i> Iniciar Atendimento
+            </a>
+        </div>
+    </header>
+
+    <!-- ================= HERO SECTION ================= -->
+    <section class="relative pt-12 pb-16 lg:pt-16 lg:pb-24 overflow-hidden border-b border-hydra-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                
+                <!-- Coluna Texto -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-hydra-darkGreen/80 border border-hydra-neon/50 text-hydra-neon text-xs sm:text-sm font-bold tracking-wide shadow-neon-sm">
+                        <span class="w-2.5 h-2.5 rounded-full bg-hydra-neon animate-ping"></span>
+                        DESBLOQUEIO REMOTO AO VIVO EM CHAMADA DE VÍDEO
+                    </div>
+
+                    <h1 class="font-display font-black text-3xl sm:text-5xl text-white leading-tight">
+                        Especialistas em desbloqueio de <span class="text-hydra-neon drop-shadow-[0_0_12px_rgba(0,255,65,0.4)]">Payjoy, DIMO, MDM &amp; Conta Google</span>
+                    </h1>
+
+                    <p class="text-gray-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Atendimento remoto profissional para <strong class="text-white">Realme, Infinix, Motorola, Oppo, TCL e Samsung</strong>. Escolha o serviço e o modelo do seu aparelho nas seções abaixo para iniciar seu atendimento com total segurança.
+                    </p>
+
+                    <!-- Atalhos Rápidos para as Seções de Serviços -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 pt-1">
+                        <a href="#payjoy" class="px-4 py-2.5 rounded-xl bg-hydra-card hover:bg-hydra-darkGreen border border-hydra-neon/50 text-hydra-neon font-bold text-xs sm:text-sm transition-all">
+                            <i class="fa-solid fa-unlock-keyhole mr-1.5"></i>Payjoy
+                        </a>
+                        <a href="#dimo" class="px-4 py-2.5 rounded-xl bg-hydra-card hover:bg-hydra-darkGreen border border-hydra-neon/50 text-hydra-neon font-bold text-xs sm:text-sm transition-all">
+                            <i class="fa-solid fa-shield-virus mr-1.5"></i>DIMO
+                        </a>
+                        <a href="#mdm-motorola" class="px-4 py-2.5 rounded-xl bg-hydra-card hover:bg-hydra-darkGreen border border-hydra-neon/50 text-hydra-neon font-bold text-xs sm:text-sm transition-all">
+                            <i class="fa-solid fa-mobile-screen mr-1.5"></i>MDM Tela Branca
+                        </a>
+                        <a href="#conta-google-samsung" class="px-4 py-2.5 rounded-xl bg-hydra-card hover:bg-hydra-darkGreen border border-hydra-neon/50 text-hydra-neon font-bold text-xs sm:text-sm transition-all">
+                            <i class="fa-brands fa-google mr-1.5"></i>Conta Google Samsung
+                        </a>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#agendar" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-hydra-neon hover:bg-hydra-emerald text-black font-extrabold px-7 py-4 rounded-xl shadow-neon hover:shadow-neon-strong transition-all text-base">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>Solicitar Desbloqueio Agora</span>
+                        </a>
+                        <a href="#referencias" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-hydra-card hover:bg-hydra-cardHover border border-hydra-border hover:border-hydra-neon text-white font-semibold px-6 py-4 rounded-xl transition-all text-base">
+                            <i class="fa-solid fa-star text-yellow-400"></i>
+                            <span>Ver Referências Reais</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Coluna Visual HYDRA UNLOCK -->
+                <div class="lg:col-span-5">
+                    <div class="relative bg-hydra-card border border-hydra-neon/40 rounded-2xl p-6 shadow-neon">
+                        <div class="flex items-center justify-between mb-4 pb-3 border-b border-hydra-border">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                                <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
+                                <span class="w-3 h-3 rounded-full bg-hydra-neon"></span>
+                            </div>
+                            <span class="text-[11px] font-mono text-hydra-neon bg-hydra-darkGreen px-2.5 py-1 rounded-md border border-hydra-neon/30">
+                                SERVIDOR REMOTO ONLINE
+                            </span>
+                        </div>
+
+                        <div class="flex flex-col items-center text-center py-2">
+                            <img src="Gemini_Generated_Image_fce94rfce94rfce9.png" alt="HYDRA UNLOCK Oficial" class="w-36 h-36 sm:w-44 sm:h-44 object-contain drop-shadow-[0_0_20px_rgba(0,255,65,0.45)] mb-4" onerror="this.style.display='none'">
+                            <h2 class="font-display font-black text-2xl text-white tracking-wider">HYDRA <span class="text-hydra-neon">UNLOCK</span></h2>
+                            <p class="text-xs text-gray-400 mt-1 max-w-xs">
+                                Conexão remota via USB + Computador com acompanhamento integral em chamada de vídeo.
+                            </p>
+                        </div>
+
+                        <div class="mt-4 grid grid-cols-2 gap-2.5 text-xs">
+                            <div class="bg-hydra-bg border border-hydra-border rounded-xl p-3 text-center">
+                                <span class="block font-display font-bold text-hydra-neon text-sm">CHAMADA DE VÍDEO</span>
+                                <span class="text-gray-400 text-[11px]">Do começo ao fim</span>
+                            </div>
+                            <div class="bg-hydra-bg border border-hydra-border rounded-xl p-3 text-center">
+                                <span class="block font-display font-bold text-hydra-neon text-sm">MULTI-MARCAS</span>
+                                <span class="text-gray-400 text-[11px]">Samsung, Moto, Realme, Infinix</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 1. SEÇÃO PAYJOY ================= -->
+    <section id="payjoy" class="py-20 border-b border-hydra-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Cabeçalho da Seção Payjoy -->
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-hydra-darkGreen border border-hydra-neon/40 text-hydra-neon font-display text-xs font-bold tracking-widest uppercase mb-2">
+                    Serviço Remoto Especializado
+                </span>
+                <h2 class="font-display font-black text-3xl sm:text-4xl text-white">
+                    Desbloqueio <span class="text-hydra-neon">Payjoy</span>
+                </h2>
+                <p class="text-gray-400 mt-2 text-sm sm:text-base">
+                    Confira abaixo as <strong class="text-white">Marcas Compatíveis</strong> e clique no modelo do seu aparelho para solicitar o desbloqueio.
+                </p>
+            </div>
+
+            <!-- Sub-seção: Marcas Compatíveis -->
+            <div class="bg-hydra-card border border-hydra-border rounded-3xl p-5 sm:p-8 shadow-xl">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-6 border-b border-hydra-border">
+                    <div>
+                        <h3 class="font-display font-bold text-xl sm:text-2xl text-white flex items-center gap-2.5">
+                            <i class="fa-solid fa-layer-group text-hydra-neon"></i>
+                            <span>Marcas Compatíveis</span>
+                        </h3>
+                        <p class="text-xs sm:text-sm text-gray-400 mt-1">Selecione uma marca para visualizar os aparelhos suportados:</p>
+                    </div>
+
+                    <!-- Abas de Marcas -->
+                    <div class="flex flex-wrap gap-2" id="payjoy-brand-tabs">
+                        <button type="button" data-brand="realme" class="payjoy-tab active px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-hydra-neon text-black shadow-neon-sm transition-all">
+                            Realme (23)
+                        </button>
+                        <button type="button" data-brand="infinix" class="payjoy-tab px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-hydra-bg border border-hydra-border text-gray-300 hover:border-hydra-neon transition-all">
+                            Infinix (16)
+                        </button>
+                        <button type="button" data-brand="motorola" class="payjoy-tab px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-hydra-bg border border-hydra-border text-gray-300 hover:border-hydra-neon transition-all">
+                            Motorola (4)
+                        </button>
+                        <button type="button" data-brand="oppo_tcl" class="payjoy-tab px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-hydra-bg border border-hydra-border text-gray-300 hover:border-hydra-neon transition-all">
+                            Oppo e TCL
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sub-seção REALME -->
+                <div id="payjoy-panel-realme" class="payjoy-panel">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                        <h4 class="font-display font-bold text-lg text-hydra-neon flex items-center gap-2">
+                            <i class="fa-solid fa-mobile-screen-button"></i>
+                            <span>Aparelhos Compatíveis — Realme</span>
+                        </h4>
+                        <input type="text" id="search-realme" placeholder="Filtrar modelo Realme..." class="bg-hydra-bg border border-hydra-border focus:border-hydra-neon text-white text-xs sm:text-sm rounded-xl px-4 py-2.5 outline-none w-full sm:w-64">
+                    </div>
+                    <div id="grid-payjoy-realme" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3"></div>
+                </div>
+
+                <!-- Sub-seção INFINIX -->
+                <div id="payjoy-panel-infinix" class="payjoy-panel hidden">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                        <h4 class="font-display font-bold text-lg text-hydra-neon flex items-center gap-2">
+                            <i class="fa-solid fa-mobile-screen-button"></i>
+                            <span>Aparelhos Compatíveis — Infinix</span>
+                        </h4>
+                        <input type="text" id="search-infinix" placeholder="Filtrar modelo Infinix..." class="bg-hydra-bg border border-hydra-border focus:border-hydra-neon text-white text-xs sm:text-sm rounded-xl px-4 py-2.5 outline-none w-full sm:w-64">
+                    </div>
+                    <div id="grid-payjoy-infinix" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
+                </div>
+
+                <!-- Sub-seção MOTOROLA -->
+                <div id="payjoy-panel-motorola" class="payjoy-panel hidden">
+                    <div class="mb-5">
+                        <h4 class="font-display font-bold text-lg text-hydra-neon flex items-center gap-2">
+                            <i class="fa-solid fa-mobile-screen-button"></i>
+                            <span>Aparelhos Compatíveis — Motorola</span>
+                        </h4>
+                    </div>
+                    <div id="grid-payjoy-motorola" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4"></div>
+                </div>
+
+                <!-- Sub-seção OPPO E TCL -->
+                <div id="payjoy-panel-oppo_tcl" class="payjoy-panel hidden">
+                    <div class="bg-hydra-bg border border-hydra-neon/40 rounded-2xl p-6 sm:p-10 text-center max-w-2xl mx-auto my-2">
+                        <div class="w-16 h-16 rounded-2xl bg-hydra-darkGreen border border-hydra-neon/50 flex items-center justify-center text-hydra-neon text-3xl mx-auto mb-4 shadow-neon-sm">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </div>
+                        <span class="text-xs font-display font-bold uppercase tracking-widest text-hydra-neon">Oppo & TCL</span>
+                        <h4 class="font-display font-bold text-xl sm:text-2xl text-white mt-2 mb-3">
+                            Verificar disponibilidade de desbloqueio do seu modelo pelo nosso WhatsApp.
+                        </h4>
+                        <p class="text-gray-400 text-sm mb-6">
+                            Informe o modelo exato do seu aparelho Oppo ou TCL para checarmos na hora a compatibilidade no servidor.
+                        </p>
+                        <button type="button" onclick="selectServiceAndModel('Payjoy (Oppo / TCL)', 'Oppo / TCL (Consultar modelo)')" class="inline-flex items-center gap-2.5 bg-hydra-neon hover:bg-hydra-emerald text-black font-extrabold px-7 py-3.5 rounded-xl shadow-neon transition-all">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>Consultar Oppo / TCL no WhatsApp</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 2. SEÇÃO DIMO ================= -->
+    <section id="dimo" class="py-20 bg-hydra-card/40 border-b border-hydra-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-hydra-darkGreen border border-hydra-neon/40 text-hydra-neon font-display text-xs font-bold tracking-widest uppercase mb-2">
+                    Remoção Remota Motorola
+                </span>
+                <h2 class="font-display font-black text-3xl sm:text-4xl text-white">
+                    Desbloqueio <span class="text-hydra-neon">DIMO</span>
+                </h2>
+                <p class="text-gray-400 mt-2 text-sm sm:text-base">
+                    Escolha entre a modalidade <strong class="text-white">Dimo Definitivo</strong> ou <strong class="text-white">Dimo Parcial</strong> conforme o modelo do seu Motorola.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+                
+                <!-- Sub-seção 1: DIMO DEFINITIVO -->
+                <div class="bg-hydra-card border border-hydra-neon/50 rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-neon-sm">
+                    <div>
+                        <div class="flex items-center justify-between gap-3 mb-5 pb-4 border-b border-hydra-border">
+                            <div>
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-hydra-neon bg-hydra-darkGreen px-3 py-1 rounded-full border border-hydra-neon/40">
+                                    100% Permanente
+                                </span>
+                                <h3 class="font-display font-black text-2xl text-white mt-2">
+                                    Dimo Definitivo
+                                </h3>
+                            </div>
+                            <div class="w-12 h-12 rounded-2xl bg-hydra-darkGreen border border-hydra-neon/40 flex items-center justify-center text-hydra-neon text-xl">
+                                <i class="fa-solid fa-shield-check"></i>
+                            </div>
+                        </div>
+
+                        <p class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-3">
+                            Modelos Compatíveis (clique para selecionar):
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+                            <button type="button" onclick="selectServiceAndModel('DIMO Definitivo', 'Motorola Moto G05')" class="group bg-hydra-bg hover:bg-hydra-darkGreen border border-hydra-border hover:border-hydra-neon rounded-xl p-4 text-left transition-all flex items-center justify-between">
+                                <span class="font-bold text-white group-hover:text-hydra-neon text-sm">Motorola Moto G05</span>
+                                <i class="fa-solid fa-circle-check text-hydra-neon"></i>
+                            </button>
+                            <button type="button" onclick="selectServiceAndModel('DIMO Definitivo', 'Motorola Moto G06')" class="group bg-hydra-bg hover:bg-hydra-darkGreen border border-hydra-border hover:border-hydra-neon rounded-xl p-4 text-left transition-all flex items-center justify-between">
+                                <span class="font-bold text-white group-hover:text-hydra-neon text-sm">Motorola Moto G06</span>
+                                <i class="fa-solid fa-circle-check text-hydra-neon"></i>
+                            </button>
+                            <button type="button" onclick="selectServiceAndModel('DIMO Definitivo', 'Motorola Moto G15')" class="group bg-hydra-bg hover:bg-hydra-darkGreen border border-hydra-border hover:border-hydra-neon rounded-xl p-4 text-left transition-all flex items-center justify-between">
+                                <span class="font-bold text-white group-hover:text-hydra-neon text-sm">Motorola Moto G15</span>
+                                <i class="fa-solid fa-circle-check text-hydra-neon"></i>
+                            </button>
+                            <button type="button" onclick="selectServiceAndModel('DIMO Definitivo', 'Motorola Moto G35')" class="group bg-hydra-bg hover:bg-hydra-darkGreen border border-hydra-border hover:border-hydra-neon rounded-xl p-4 text-left transition-all flex items-center justify-between">
+                                <span class="font-bold text-white group-hover:text-hydra-neon text-sm">Motorola Moto G35</span>
+                                <i class="fa-solid fa-circle-check text-hydra-neon"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Observação Dimo Definitivo -->
+                    <div class="bg-hydra-darkGreen/70 border border-hydra-neon/50 rounded-2xl p-4 flex items-start gap-3">
+                        <i class="fa-solid fa-circle-info text-hydra-neon text-lg mt-0.5 shrink-0"></i>
+                        <p class="text-xs sm:text-sm text-gray-200 leading-relaxed">
+                            <strong class="text-hydra-neon">Observação:</strong> Trata-se de um serviço definitivo, ou seja, <strong class="text-white">após o processo poderá formatar e atualizar o aparelho</strong> normalmente.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Sub-seção 2: DIMO PARCIAL -->
+                <div class="bg-hydra-card border border-hydra-border hover:border-yellow-500/50 rounded-3xl p-6 sm:p-8 flex flex-col justify-between transition-all">
+                    <div>
+                        <div class="flex items-center justify-between gap-3 mb-5 pb-4 border-b border-hydra-border">
+                            <div>
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-yellow-400 bg-yellow-500/10 px-3 py-1 rounded-full border border-yellow-500/30">
+                                    Ampla Compatibilidade
+                                </span>
+                                <h3 class="font-display font-black text-2xl text-white mt-2">
+                                    Dimo Parcial
+                                </h3>
+                            </div>
+                            <div class="w-12 h-12 rounded-2xl bg-yellow-500/10 border border-yellow-500/30 flex items-center justify-center text-yellow-400 text-xl">
+                                <i class="fa-solid fa-mobile-screen"></i>
+                            </div>
+                        </div>
+
+                        <div class="bg-hydra-bg border border-hydra-border rounded-2xl p-5 mb-6">
+                            <p class="font-bold text-white text-base sm:text-lg mb-2 flex items-center gap-2">
+                                <i class="fa-solid fa-check-double text-hydra-neon"></i>
+                                <span>Compatibilidade:</span>
+                            </p>
+                            <p class="text-gray-200 text-sm sm:text-base leading-relaxed">
+                                Todos os modelos suportados <strong class="text-hydra-neon">desde que não estejam no Android 17</strong>.
+                            </p>
+                            <button type="button" onclick="selectServiceAndModel('DIMO Parcial', 'Motorola (Informar modelo - até Android 16)')" class="mt-4 w-full bg-hydra-cardHover hover:bg-hydra-neon hover:text-black border border-hydra-neon/50 text-hydra-neon font-bold py-3 px-4 rounded-xl text-sm transition-all flex items-center justify-center gap-2">
+                                <i class="fa-brands fa-whatsapp"></i>
+                                <span>Solicitar Dimo Parcial</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Observação Dimo Parcial -->
+                    <div class="bg-yellow-500/10 border border-yellow-500/40 rounded-2xl p-4 flex items-start gap-3">
+                        <i class="fa-solid fa-triangle-exclamation text-yellow-400 text-lg mt-0.5 shrink-0"></i>
+                        <p class="text-xs sm:text-sm text-gray-200 leading-relaxed">
+                            <strong class="text-yellow-400">Observação:</strong> Trata-se de um serviço parcial, ou seja, <strong class="text-white">após o processo não poderá formatar e atualizar o aparelho</strong>.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 3. SEÇÃO MDM TELA BRANCA MOTOROLA ================= -->
+    <section id="mdm-motorola" class="py-20 border-b border-hydra-border">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="bg-gradient-to-br from-hydra-card via-hydra-card to-hydra-darkGreen/40 border border-hydra-neon/50 rounded-3xl p-7 sm:p-10 shadow-neon">
+                <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-6 mb-6 border-b border-hydra-border">
+                    <div>
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-hydra-darkGreen border border-hydra-neon/40 text-hydra-neon font-display text-xs font-bold tracking-widest uppercase mb-2">
+                            Serviço Semi-Definitivo
+                        </span>
+                        <h2 class="font-display font-black text-2xl sm:text-4xl text-white">
+                            MDM Tela Branca <span class="text-hydra-neon">Motorola</span>
+                        </h2>
+                    </div>
+                    <button type="button" onclick="selectServiceAndModel('MDM Tela Branca Motorola', 'Motorola MDM Tela Branca (Até Android 16)')" class="w-full md:w-auto shrink-0 inline-flex items-center justify-center gap-2.5 bg-hydra-neon hover:bg-hydra-emerald text-black font-extrabold px-6 py-4 rounded-xl shadow-neon-sm hover:shadow-neon transition-all text-sm sm:text-base">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>Solicitar Remoção MDM</span>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <!-- Compatibilidade -->
+                    <div class="bg-hydra-bg/90 border border-hydra-border rounded-2xl p-5">
+                        <div class="flex items-center gap-2.5 text-hydra-neon font-display font-bold text-sm uppercase mb-2">
+                            <i class="fa-solid fa-mobile-screen-button"></i>
+                            <span>Modelos Suportados</span>
+                        </div>
+                        <p class="text-white font-semibold text-base sm:text-lg leading-relaxed">
+                            Todos os modelos suportados <span class="text-hydra-neon">desde que não estejam no Android 17</span>.
+                        </p>
+                    </div>
+
+                    <!-- Observação Semi-Definitivo -->
+                    <div class="bg-hydra-darkGreen/60 border border-hydra-neon/40 rounded-2xl p-5">
+                        <div class="flex items-center gap-2.5 text-hydra-neon font-display font-bold text-sm uppercase mb-2">
+                            <i class="fa-solid fa-circle-info"></i>
+                            <span>Observação Importante</span>
+                        </div>
+                        <p class="text-gray-200 text-sm sm:text-base leading-relaxed">
+                            Trata-se de um serviço <strong class="text-white">semi-definitivo</strong>, ou seja, <strong class="text-hydra-neon">após o processo é possível atualizar o aparelho, porém formatar não será possível</strong>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================= 4. SEÇÃO CONTA GOOGLE SAMSUNG ================= -->
+    <section id="conta-google-samsung" class="py-20 bg-hydra-card/40 border-b border-hydra-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-hydra-darkGreen border border-hydra-neon/40 text-hydra-neon font-display text-xs font-bold tracking-widest uppercase mb-2">
+                    Remoção Definitiva FRP
+                </span>
+                <h2 class="font-display font-black text-3xl sm:text-4xl text-white">
+                    Conta Google <span class="text-hydra-neon">Samsung</span>
+                </h2>
+                <p class="text-gray-400 mt-2 text-sm sm:text-base">
+                    Pesquise ou filtre pela linha do seu aparelho Samsung. <strong class="text-gray-200">Clique sobre o modelo</strong> para preencher automaticamente o formulário de atendimento.
+                </p>
+            </div>
+
+            <!-- Barra de Busca e Filtros -->
+            <div class="bg-hydra-card border border-hydra-border rounded-2xl p-4 sm:p-6 mb-8 shadow-lg">
+                <div class="flex flex-col lg:flex-row gap-4 items-stretch lg:items-center justify-between">
+                    
+                    <div class="relative flex-1">
+                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-hydra-neon"></i>
+                        <input 
+                            type="text" 
+                            id="samsung-search" 
+                            placeholder="Digite o modelo Samsung, ex: A16, A07, M15, Z Flip..." 
+                            class="w-full bg-hydra-bg border border-hydra-border focus:border-hydra-neon focus:ring-1 focus:ring-hydra-neon text-white placeholder-gray-500 rounded-xl pl-11 pr-10 py-3.5 text-sm sm:text-base outline-none transition-all"
+                        >
+                        <button id="clear-samsung-search" class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2" id="samsung-category-filters">
+                        <button data-filter="all" class="samsung-filter-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-hydra-neon text-black transition-all">
+                            Todos (25)
+                        </button>
+                        <button data-filter="A" class="samsung-filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-hydra-bg border border-hydra-border text-gray-300 hover:border-hydra-neon transition-all">
+                            Linha A
+                        </button>
+                        <button data-filter="F" class="samsung-filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-hydra-bg border border-hydra-border text-gray-300 hover:border-hydra-neon transition-all">
+                            Linha F
+                        </button>
+                        <button data-filter="M" class="samsung-filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-hydra-bg border border-hydra-border text-gray-300 hover:border-hydra-neon transition-all">
+                            Linha M
+                        </button>
+                        <button data-filter="TAB_Z" class="samsung-filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-hydra-bg border border-hydra-border text-gray-300 hover:border-hydra-neon transition-all">
+                            Tab & Z Fold/Flip
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grade de Modelos Samsung -->
+            <div id="samsung-models-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4"></div>
+
+            <!-- Estado Vazio -->
+            <div id="no-samsung-found" class="hidden text-center bg-hydra-card border border-hydra-border rounded-2xl p-8 mt-4">
+                <h3 class="font-display font-bold text-lg text-white">Modelo Samsung não encontrado na lista</h3>
+                <p class="text-gray-400 text-sm mt-1 mb-5">Consulte disponibilidade para outros modelos Samsung pelo nosso atendimento.</p>
+                <button type="button" onclick="selectServiceAndModel('Conta Google Samsung', 'Outro modelo Samsung (Sob consulta)')" class="inline-flex items-center gap-2 bg-hydra-neon text-black font-bold px-6 py-3 rounded-xl">
+                    <i class="fa-brands fa-whatsapp"></i> Consultar Outro Modelo Samsung
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================= 5. REQUISITOS E REGRAS DO ATENDIMENTO ================= -->
+    <section id="requisitos" class="py-20 border-b border-hydra-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-hydra-neon font-display text-xs sm:text-sm font-bold tracking-widest uppercase">Prepare seu equipamento</span>
+                <h2 class="font-display font-black text-3xl sm:text-4xl text-white mt-2">
+                    Requisitos para Realizar o <span class="text-hydra-neon">Desbloqueio</span>
+                </h2>
+                <p class="text-gray-400 mt-3 text-sm sm:text-base">
+                    Clique nos cards abaixo para marcar o que você já tem pronto antes de chamar no atendimento.
+                </p>
+            </div>
+
+            <!-- 4 Cards de Requisitos Clicáveis -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
+                
+                <div onclick="toggleReqCard(this)" class="req-card cursor-pointer bg-hydra-card hover:bg-hydra-cardHover border border-hydra-border rounded-2xl p-6 transition-all select-none">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-hydra-darkGreen border border-hydra-neon/40 flex items-center justify-center text-hydra-neon text-xl">
+                            <i class="fa-solid fa-laptop-code"></i>
+                        </div>
+                        <span class="req-badge w-7 h-7 rounded-full border-2 border-gray-600 flex items-center justify-center text-xs text-transparent transition-all">
+                            <i class="fa-solid fa-check"></i>
+                        </span>
+                    </div>
+                    <h3 class="font-bold text-white text-lg mb-2">1. Computador ou Notebook</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Com sistema Windows e acesso à internet estável para conectarmos ao aparelho remotamente.
+                    </p>
+                </div>
+
+                <div onclick="toggleReqCard(this)" class="req-card cursor-pointer bg-hydra-card hover:bg-hydra-cardHover border border-hydra-border rounded-2xl p-6 transition-all select-none">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-hydra-darkGreen border border-hydra-neon/40 flex items-center justify-center text-hydra-neon text-xl">
+                            <i class="fa-brands fa-usb"></i>
+                        </div>
+                        <span class="req-badge w-7 h-7 rounded-full border-2 border-gray-600 flex items-center justify-center text-xs text-transparent transition-all">
+                            <i class="fa-solid fa-check"></i>
+                        </span>
+                    </div>
+                    <h3 class="font-bold text-white text-lg mb-2">2. Cabo USB Original</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Fundamental para transferência de dados sem falhas ou desconexões durante o processo.
+                    </p>
+                </div>
+
+                <div onclick="toggleReqCard(this)" class="req-card cursor-pointer bg-hydra-card hover:bg-hydra-cardHover border border-hydra-border rounded-2xl p-6 transition-all select-none">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-hydra-darkGreen border border-hydra-neon/40 flex items-center justify-center text-hydra-neon text-xl">
+                            <i class="fa-solid fa-mobile-screen-button"></i>
+                        </div>
+                        <span class="req-badge w-7 h-7 rounded-full border-2 border-gray-600 flex items-center justify-center text-xs text-transparent transition-all">
+                            <i class="fa-solid fa-check"></i>
+                        </span>
+                    </div>
+                    <h3 class="font-bold text-white text-lg mb-2">3. O Aparelho</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        O aparelho bloqueado em mãos, com bateria carregada e tela funcional.
+                    </p>
+                </div>
+
+                <div onclick="toggleReqCard(this)" class="req-card cursor-pointer bg-hydra-card hover:bg-hydra-cardHover border border-hydra-border rounded-2xl p-6 transition-all select-none">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-hydra-darkGreen border border-hydra-neon/40 flex items-center justify-center text-hydra-neon text-xl">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+                        <span class="req-badge w-7 h-7 rounded-full border-2 border-gray-600 flex items-center justify-center text-xs text-transparent transition-all">
+                            <i class="fa-solid fa-check"></i>
+                        </span>
+                    </div>
+                    <h3 class="font-bold text-white text-lg mb-2">4. Disponibilidade de Tempo</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Reserve um momento tranquilo para acompanhar todo o procedimento ao vivo.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Banner de Política de Atendimento -->
+            <div class="max-w-4xl mx-auto bg-gradient-to-r from-[#1a0a0a] via-hydra-card to-[#1a0a0a] border-2 border-red-500/70 rounded-2xl p-6 sm:p-7 shadow-[0_0_25px_rgba(239,68,68,0.2)]">
+                <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+                    <div class="w-14 h-14 rounded-2xl bg-red-500/15 border border-red-500/50 flex items-center justify-center text-red-400 text-2xl shrink-0">
+                        <i class="fa-solid fa-video"></i>
+                    </div>
+                    <div>
+                        <span class="inline-block text-xs font-bold uppercase tracking-wider text-red-400 mb-1">
+                            Política Oficial de Atendimento
+                        </span>
+                        <p class="font-display font-bold text-base sm:text-xl text-white leading-snug">
+                            TODO PROCESSO REALIZADO EM CHAMADA DE VÍDEO DESDE O COMEÇO AO FIM. <span class="text-red-400">PAGAMENTO DURANTE O PROCESSO.</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================= 6. SEÇÃO REFERÊNCIAS (PROVA SOCIAL REAL DO YOUTUBE) ================= -->
+    <section id="referencias" class="py-20 bg-hydra-card/40 border-b border-hydra-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-red-600/20 border border-red-500/40 text-red-400 font-display text-xs font-bold tracking-widest uppercase mb-3">
+                    <i class="fa-brands fa-youtube"></i> Prova Social Verificada
+                </span>
+                <h2 class="font-display font-black text-3xl sm:text-4xl text-white">
+                    <span class="text-hydra-neon">Referências</span> de Clientes
+                </h2>
+                <p class="text-gray-200 mt-4 text-base sm:text-lg leading-relaxed bg-hydra-card border border-hydra-border rounded-2xl p-5">
+                    "Para você que está com receio de adquirir um de nosso serviços, ou que já tomou algum tipo e golpe na internet, segue alguns comentários de nossos clientes no youtube."
+                </p>
+            </div>
+
+            <!-- Grid com os 6 Comentários Reais do YouTube -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                
+                <!-- Comentário 1: @usuarioanonimo-x5y -->
+                <div class="bg-[#0f0f0f] border border-[#272727] hover:border-hydra-neon/60 rounded-2xl p-5 transition-all shadow-lg flex items-start gap-3.5">
+                    <div class="w-10 h-10 rounded-full bg-purple-900/60 border border-purple-500/40 flex items-center justify-center text-white font-bold text-sm shrink-0 overflow-hidden">
+                        <i class="fa-solid fa-user-ninja text-purple-300"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="text-white font-semibold text-xs sm:text-sm">@usuarioanonimo-x5y</span>
+                            <span class="text-[#aaaaaa] text-xs">há 1 mês</span>
+                        </div>
+                        <p class="text-[#f1f1f1] text-sm mt-1.5 leading-relaxed">
+                            cara mt obg, meu pai nao tinha dinheiro pra pagar as 5 prestações atrasadas dele e ele n mora com nos ent é dificil ele vir pra pagar, vc me ajudou mt valeu. agora posso usar meu celular.
+                        </p>
+                        <div class="flex items-center gap-4 mt-3 text-[#aaaaaa] text-xs">
+                            <span class="flex items-center gap-1.5"><i class="fa-solid fa-thumbs-up text-white"></i> 1</span>
+                            <i class="fa-regular fa-thumbs-down"></i>
+                            <i class="fa-regular fa-heart"></i>
+                            <span class="font-semibold text-white/80">Responder</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Comentário 2: @ThiagoBraga-ds4sp -->
+                <div class="bg-[#0f0f0f] border border-[#272727] hover:border-hydra-neon/60 rounded-2xl p-5 transition-all shadow-lg flex items-start gap-3.5">
+                    <div class="w-10 h-10 rounded-full bg-[#7b1fa2] flex items-center justify-center text-white font-semibold text-base shrink-0">
+                        T
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="text-white font-semibold text-xs sm:text-sm">@ThiagoBraga-ds4sp</span>
+                            <span class="text-[#aaaaaa] text-xs">há 4 meses</span>
+                        </div>
+                        <p class="text-[#f1f1f1] text-sm mt-1.5 leading-relaxed">
+                            Boa noite galera fiz o desbloqueio do moto g56 conforme ele falou todo suporte fácil explicação me deu toda atenção que precisava para desbloquear até o fim parabéns pelo serviço perfeito podem confiar sem medo super recomendo obrigado ..
+                        </p>
+                        <div class="flex items-center gap-4 mt-3 text-[#aaaaaa] text-xs">
+                            <span class="flex items-center gap-1.5"><i class="fa-solid fa-thumbs-up text-white"></i> 5</span>
+                            <i class="fa-regular fa-thumbs-down"></i>
+                            <i class="fa-regular fa-heart"></i>
+                            <span class="font-semibold text-white/80">Responder</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Comentário 3: @eitaluizcarlos -->
+                <div class="bg-[#0f0f0f] border border-[#272727] hover:border-hydra-neon/60 rounded-2xl p-5 transition-all shadow-lg flex items-start gap-3.5">
+                    <div class="w-10 h-10 rounded-full bg-sky-900/70 border border-sky-400/40 flex items-center justify-center text-sky-200 font-bold text-sm shrink-0">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="text-white font-semibold text-xs sm:text-sm">@eitaluizcarlos</span>
+                            <span class="text-[#aaaaaa] text-xs">há 2 meses</span>
+                        </div>
+                        <p class="text-[#f1f1f1] text-sm mt-1.5 leading-relaxed">
+                            Acabei de fazer o procedimento com Guilherme, rapaz super paciente, educado e o melhor: deu tudo certo. Podem fazer galera, recomendo.
+                        </p>
+                        <div class="flex items-center gap-4 mt-3 text-[#aaaaaa] text-xs">
+                            <span class="flex items-center gap-1.5"><i class="fa-solid fa-thumbs-up text-white"></i> 1</span>
+                            <i class="fa-regular fa-thumbs-down"></i>
+                            <i class="fa-regular fa-heart"></i>
+                            <span class="font-semibold text-white/80">Responder</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Comentário 4: @kevinsegovia4608 -->
+                <div class="bg-[#0f0f0f] border border-[#272727] hover:border-hydra-neon/60 rounded-2xl p-5 transition-all shadow-lg flex items-start gap-3.5">
+                    <div class="w-10 h-10 rounded-full bg-[#5c6bc0] flex items-center justify-center text-white font-semibold text-base shrink-0">
+                        K
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="text-white font-semibold text-xs sm:text-sm">@kevinsegovia4608</span>
+                            <span class="text-[#aaaaaa] text-xs">há 3 meses</span>
+                        </div>
+                        <p class="text-[#f1f1f1] text-sm mt-1.5 leading-relaxed">
+                            Bom trabalho, amigo. Recomendo. Abraços da Argentina.
+                        </p>
+                        <div class="flex items-center gap-4 mt-3 text-[#aaaaaa] text-xs">
+                            <span class="flex items-center gap-1.5"><i class="fa-solid fa-thumbs-up text-white"></i> 1</span>
+                            <i class="fa-regular fa-thumbs-down"></i>
+                            <i class="fa-regular fa-heart"></i>
+                            <span class="font-semibold text-white/80">Responder</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Comentário 5: @IvoneMariano-k7z -->
+                <div class="bg-[#0f0f0f] border border-[#272727] hover:border-hydra-neon/60 rounded-2xl p-5 transition-all shadow-lg flex items-start gap-3.5">
+                    <div class="w-10 h-10 rounded-full bg-[#33691e] flex items-center justify-center text-white font-semibold text-base shrink-0">
+                        I
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="text-white font-semibold text-xs sm:text-sm">@IvoneMariano-k7z</span>
+                            <span class="text-[#aaaaaa] text-xs">há 9 meses</span>
+                        </div>
+                        <p class="text-[#f1f1f1] text-sm mt-1.5 leading-relaxed">
+                            Ótimo trabalho!<br>
+                            Agilidade e qualidade, agora posso usar meu aparelho sem traumas de bloqueio.
+                        </p>
+                        <div class="flex items-center gap-4 mt-3 text-[#aaaaaa] text-xs">
+                            <span class="flex items-center gap-1.5"><i class="fa-solid fa-thumbs-up text-white"></i> 8</span>
+                            <i class="fa-regular fa-thumbs-down"></i>
+                            <i class="fa-regular fa-heart"></i>
+                            <span class="font-semibold text-white/80">Responder</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Comentário 6: @alissonrodrigues3512 -->
+                <div class="bg-[#0f0f0f] border border-[#272727] hover:border-hydra-neon/60 rounded-2xl p-5 transition-all shadow-lg flex items-start gap-3.5">
+                    <div class="w-10 h-10 rounded-full bg-yellow-500/20 border border-yellow-400/50 flex items-center justify-center text-yellow-400 font-bold text-sm shrink-0">
+                        <i class="fa-solid fa-car-side"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="text-white font-semibold text-xs sm:text-sm">@alissonrodrigues3512</span>
+                            <span class="text-[#aaaaaa] text-xs">há 1 ano</span>
+                        </div>
+                        <p class="text-[#f1f1f1] text-sm mt-1.5 leading-relaxed">
+                            Cara vc é muito top mano,que massa,foi bem rapido recomendo dimais podem ir sem medo que é top e certeiro,ele desbloqueou meu realme C63 em menos de 20min
+                        </p>
+                        <div class="flex items-center gap-4 mt-3 text-[#aaaaaa] text-xs">
+                            <span class="flex items-center gap-1.5"><i class="fa-solid fa-thumbs-up text-white"></i> 3</span>
+                            <i class="fa-regular fa-thumbs-down"></i>
+                            <i class="fa-regular fa-heart"></i>
+                            <span class="font-semibold text-white/80">Responder</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Botão para o Canal -->
+            <div class="mt-10 text-center">
+                <a id="channel-subscribe-btn" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 bg-red-600 hover:bg-red-700 text-white font-bold px-7 py-4 rounded-xl transition-all shadow-lg">
+                    <i class="fa-brands fa-youtube text-xl"></i>
+                    <span>Visitar Canal HYDRA UNLOCK no YouTube</span>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================= 7. SOLICITADOR DE ATENDIMENTO / GERADOR DE MENSAGEM ================= -->
+    <section id="agendar" class="py-20">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-hydra-neon font-display text-xs sm:text-sm font-bold tracking-widest uppercase">Triagem Rápida</span>
+                <h2 class="font-display font-black text-3xl sm:text-4xl text-white mt-2">
+                    Solicitar <span class="text-hydra-neon">Atendimento</span>
+                </h2>
+                <p class="text-gray-400 mt-3 text-sm sm:text-base">
+                    Selecione o serviço, informe o modelo do seu aparelho e envie sua mensagem formatada diretamente para o nosso WhatsApp.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- Formulário -->
+                <form id="ticket-form" class="lg:col-span-7 bg-hydra-card border border-hydra-border rounded-2xl p-6 sm:p-8 space-y-5 shadow-xl">
+                    
+                    <div>
+                        <label for="client-name" class="block text-sm font-semibold text-gray-200 mb-2">Seu Nome *</label>
+                        <input type="text" id="client-name" required placeholder="Ex: Carlos Silva" class="w-full bg-hydra-bg border border-hydra-border focus:border-hydra-neon text-white rounded-xl px-4 py-3 text-sm outline-none transition-all">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="service-type" class="block text-sm font-semibold text-gray-200 mb-2">Serviço Desejado *</label>
+                            <select id="service-type" required class="w-full bg-hydra-bg border border-hydra-border focus:border-hydra-neon text-white rounded-xl px-4 py-3 text-sm outline-none transition-all">
+                                <option value="Payjoy">Payjoy</option>
+                                <option value="Payjoy (Oppo / TCL)">Payjoy (Oppo / TCL)</option>
+                                <option value="DIMO Definitivo">DIMO Definitivo</option>
+                                <option value="DIMO Parcial">DIMO Parcial</option>
+                                <option value="MDM Tela Branca Motorola">MDM Tela Branca Motorola</option>
+                                <option value="Conta Google Samsung">Conta Google Samsung</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="client-model" class="block text-sm font-semibold text-gray-200 mb-2">Modelo do Aparelho *</label>
+                            <input type="text" id="client-model" list="models-datalist" required placeholder="Ex: Realme C63, Moto G15, Samsung A16..." class="w-full bg-hydra-bg border border-hydra-border focus:border-hydra-neon text-white rounded-xl px-4 py-3 text-sm outline-none transition-all">
+                            <datalist id="models-datalist"></datalist>
+                        </div>
+                    </div>
+
+                    <!-- Checkboxes de Confirmação -->
+                    <div class="space-y-3 pt-2 border-t border-hydra-border">
+                        <p class="text-xs font-bold uppercase tracking-wider text-hydra-neon">Confirmação Obrigatória:</p>
+                        
+                        <label class="flex items-start gap-3 cursor-pointer">
+                            <input type="checkbox" id="chk-pc" required class="mt-1 w-4 h-4 accent-[#00ff41] rounded">
+                            <span class="text-sm text-gray-300">Tenho computador ou notebook com internet estável.</span>
+                        </label>
+
+                        <label class="flex items-start gap-3 cursor-pointer">
+                            <input type="checkbox" id="chk-usb" required class="mt-1 w-4 h-4 accent-[#00ff41] rounded">
+                            <span class="text-sm text-gray-300">Tenho cabo USB original e o aparelho em mãos.</span>
+                        </label>
+
+                        <label class="flex items-start gap-3 cursor-pointer">
+                            <input type="checkbox" id="chk-terms" required class="mt-1 w-4 h-4 accent-[#00ff41] rounded">
+                            <span class="text-sm text-gray-300">Estou ciente de que todo o processo é realizado <strong class="text-white">em chamada de vídeo desde o começo ao fim, com pagamento durante o processo</strong>.</span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="w-full bg-hydra-neon hover:bg-hydra-emerald text-black font-extrabold py-4 px-6 rounded-xl shadow-neon hover:shadow-neon-strong transition-all flex items-center justify-center gap-2 text-base">
+                        <i class="fa-solid fa-bolt"></i>
+                        <span>Gerar Protocolo de Atendimento</span>
+                    </button>
+                </form>
+
+                <!-- Preview do Ticket / Mensagem Pronta -->
+                <div class="lg:col-span-5 bg-hydra-card border border-hydra-neon/40 rounded-2xl p-6 sm:p-7 space-y-5">
+                    <div class="flex items-center justify-between border-b border-hydra-border pb-4">
+                        <div>
+                            <span class="text-xs font-mono text-hydra-neon">PROTOCOLO HYDRA</span>
+                            <h3 id="ticket-id" class="font-display font-bold text-lg text-white">#HYDRA-AGUARDANDO</h3>
+                        </div>
+                        <span id="ticket-status" class="px-3 py-1 rounded-full text-xs font-bold bg-yellow-500/15 text-yellow-400 border border-yellow-500/30">
+                            Pendente
+                        </span>
+                    </div>
+
+                    <div>
+                        <p class="text-xs text-gray-400 mb-2">Pré-visualização da mensagem para o WhatsApp:</p>
+                        <div id="message-preview" class="bg-hydra-bg border border-hydra-border rounded-xl p-4 font-mono text-xs text-gray-300 whitespace-pre-line leading-relaxed min-h-[195px]"></div>
+                    </div>
+
+                    <div class="space-y-3">
+                        <a id="whatsapp-direct-btn" href="#agendar" onclick="return handleWhatsAppClick(event)" class="w-full bg-[#25D366] hover:bg-[#1ebe5d] text-black font-extrabold py-3.5 px-5 rounded-xl flex items-center justify-center gap-2 transition-all shadow-md">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            <span>Enviar no WhatsApp Agora</span>
+                        </a>
+
+                        <button type="button" onclick="copyTicketMessage()" class="w-full bg-hydra-bg hover:bg-hydra-darkGreen border border-hydra-border hover:border-hydra-neon text-gray-200 font-semibold py-3 px-5 rounded-xl flex items-center justify-center gap-2 transition-all text-sm">
+                            <i class="fa-regular fa-copy text-hydra-neon"></i>
+                            <span>Copiar Mensagem Pronta</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-hydra-bg border-t border-hydra-border py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-400">
+            <div class="flex items-center gap-2.5">
+                <span class="font-display font-black text-white">HYDRA <span class="text-hydra-neon">UNLOCK</span></span>
+                <span>•</span>
+                <span>Serviço Profissional Remoto</span>
+            </div>
+            <p class="text-xs text-gray-500 text-center sm:text-right">
+                © <span id="current-year"></span> HYDRA UNLOCK. Todos os direitos reservados.
+            </p>
+        </div>
+    </footer>
+
+    <!-- ================= MODAL DE CONFIGURAÇÃO RÁPIDA (DONO DO CANAL) ================= -->
+    <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-hydra-card border border-hydra-neon rounded-2xl max-w-md w-full p-6 sm:p-7 shadow-neon-strong relative">
+            <button onclick="toggleAdminModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 rounded-xl bg-hydra-darkGreen border border-hydra-neon flex items-center justify-center text-hydra-neon">
+                    <i class="fa-solid fa-sliders"></i>
+                </div>
+                <div>
+                    <h3 class="font-display font-bold text-lg text-white">Configuração do Canal</h3>
+                    <p class="text-xs text-gray-400">Salvo automaticamente no seu navegador</p>
+                </div>
+            </div>
+
+            <form id="admin-settings-form" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase text-gray-300 mb-1.5">Seu WhatsApp (com DDD e 55)</label>
+                    <input type="text" id="cfg-whatsapp" placeholder="Ex: 5511999999999" class="w-full bg-hydra-bg border border-hydra-border focus:border-hydra-neon text-white rounded-xl px-4 py-2.5 text-sm outline-none">
+                    <p class="text-[11px] text-gray-500 mt-1">Apenas números. Ex: 55 + DDD + Número.</p>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase text-gray-300 mb-1.5">Link do Canal HYDRA UNLOCK</label>
+                    <input type="url" id="cfg-youtube" placeholder="https://www.youtube.com/@HydraUnlock" class="w-full bg-hydra-bg border border-hydra-border focus:border-hydra-neon text-white rounded-xl px-4 py-2.5 text-sm outline-none">
+                </div>
+
+                <div class="pt-2 flex gap-3">
+                    <button type="submit" class="flex-1 bg-hydra-neon hover:bg-hydra-emerald text-black font-bold py-3 rounded-xl text-sm transition-all">
+                        Salvar Configurações
+                    </button>
+                    <button type="button" onclick="toggleAdminModal()" class="px-4 py-3 rounded-xl bg-hydra-bg border border-hydra-border text-gray-300 text-sm hover:text-white">
+                        Fechar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= JAVASCRIPT INTERATIVO ================= -->
+    <script>
+        // 1. DADOS DE MODELOS POR CATEGORIA
+        const payjoyRealmeModels = [
+            "Realme C67", "Realme C65", "Realme C65s", "Realme C63", "Realme C63 5G",
+            "Realme C61", "Realme C51", "Realme C33", "Realme P4 Lite", "Realme C100",
+            "Realme C100 5G", "Realme C100x", "Realme C100i", "Realme C85", "Realme C85 4G",
+            "Realme C85 5G", "Realme C85 Pro", "Realme C83 5G", "Realme C75", "Realme C75x",
+            "Realme C73", "Realme C71", "Realme C71 5G"
+        ];
+
+        const payjoyInfinixModels = [
+            "Infinix Smart 20", "Infinix Smart 20e", "Infinix Smart 10",
+            "Infinix Smart 8 Pro", "Infinix Smart 8", "Infinix Smart 7",
+            "Infinix Hot 70", "Infinix Hot 70 Pro", "Infinix Hot 60i",
+            "Infinix Hot 60 Pro+", "Infinix Hot 50i", "Infinix Hot 30",
+            "Infinix Hot 30i", "Infinix Hot 20 5G", "Infinix Hot 20i",
+            "Infinix Hot 11S"
+        ];
+
+        const payjoyMotorolaModels = [
+            "Motorola Moto G05", "Motorola Moto G06", "Motorola Moto G15", "Motorola Moto G35"
+        ];
+
+        const samsungFrpModels = [
+            { name: "Samsung A05", category: "A", badge: "Linha A" },
+            { name: "Samsung A06 5G", category: "A", badge: "Linha A" },
+            { name: "Samsung A07", category: "A", badge: "Linha A" },
+            { name: "Samsung A07 5G", category: "A", badge: "Linha A" },
+            { name: "Samsung A08", category: "A", badge: "Linha A" },
+            { name: "Samsung A015", category: "A", badge: "Linha A" },
+            { name: "Samsung A015 5G", category: "A", badge: "Linha A" },
+            { name: "Samsung A16", category: "A", badge: "Linha A" },
+            { name: "Samsung A16 5G", category: "A", badge: "Linha A" },
+            { name: "Samsung A17", category: "A", badge: "Linha A" },
+            { name: "Samsung A24", category: "A", badge: "Linha A" },
+            { name: "Samsung Galaxy F07", category: "F", badge: "Linha F" },
+            { name: "Samsung Galaxy F08", category: "F", badge: "Linha F" },
+            { name: "Samsung Galaxy F15", category: "F", badge: "Linha F" },
+            { name: "Samsung Galaxy F70E 5G", category: "F", badge: "Linha F" },
+            { name: "Samsung Galaxy M6", category: "M", badge: "Linha M" },
+            { name: "Samsung Galaxy M7", category: "M", badge: "Linha M" },
+            { name: "Samsung Galaxy M8", category: "M", badge: "Linha M" },
+            { name: "Samsung Galaxy M15", category: "M", badge: "Linha M" },
+            { name: "Samsung Galaxy M16", category: "M", badge: "Linha M" },
+            { name: "Samsung Galaxy Tab A9", category: "TAB_Z", badge: "Tablet" },
+            { name: "Samsung Galaxy A11", category: "A", badge: "Linha A" },
+            { name: "Samsung Galaxy Z Flip 3", category: "TAB_Z", badge: "Dobrável" },
+            { name: "Samsung Galaxy Z Fold 4", category: "TAB_Z", badge: "Dobrável" },
+            { name: "Samsung Galaxy A23", category: "A", badge: "Linha A" }
+        ];
+
+        let currentSamsungFilter = 'all';
+        let samsungSearchQuery = '';
+        let generatedMessageText = '';
+        let siteConfig = {
+            whatsapp: localStorage.getItem('hydra_whatsapp') || '5511999999999',
+            youtube: localStorage.getItem('hydra_youtube') || 'https://www.youtube.com'
+        };
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+            renderPayjoyGrids();
+            renderSamsungModels();
+            populateDatalist();
+            applySavedConfig();
+            setupEventListeners();
+            updateLivePreview();
+        });
+
+        // Cria botão padrão de modelo clicável
+        function createModelCard(modelName, serviceName, badgeText = 'Compatível') {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.onclick = () => selectServiceAndModel(serviceName, modelName);
+            btn.className = 'group bg-hydra-bg hover:bg-hydra-darkGreen border border-hydra-border hover:border-hydra-neon rounded-xl p-3.5 text-left transition-all flex flex-col justify-between shadow-sm hover:shadow-neon-sm';
+            btn.innerHTML = `
+                <div class="flex items-center justify-between w-full mb-1.5">
+                    <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-hydra-card text-gray-400 border border-hydra-border group-hover:text-hydra-neon group-hover:border-hydra-neon/40">
+                        ${badgeText}
+                    </span>
+                    <i class="fa-solid fa-circle-check text-hydra-neon text-xs"></i>
+                </div>
+                <p class="font-bold text-white text-xs sm:text-sm group-hover:text-hydra-neon transition-colors">
+                    ${modelName}
+                </p>
+                <span class="text-[10px] text-gray-500 group-hover:text-gray-300 mt-1.5 inline-flex items-center gap-1">
+                    Selecionar <i class="fa-solid fa-arrow-right text-[9px]"></i>
+                </span>
+            `;
+            return btn;
+        }
+
+        // Renderiza os grids da seção Payjoy
+        function renderPayjoyGrids(realmeFilter = '', infinixFilter = '') {
+            // Realme
+            const gridRealme = document.getElementById('grid-payjoy-realme');
+            gridRealme.innerHTML = '';
+            payjoyRealmeModels
+                .filter(m => m.toLowerCase().includes(realmeFilter.toLowerCase().trim()))
+                .forEach(model => gridRealme.appendChild(createModelCard(model, 'Payjoy', 'Realme')));
+
+            // Infinix
+            const gridInfinix = document.getElementById('grid-payjoy-infinix');
+            gridInfinix.innerHTML = '';
+            payjoyInfinixModels
+                .filter(m => m.toLowerCase().includes(infinixFilter.toLowerCase().trim()))
+                .forEach(model => gridInfinix.appendChild(createModelCard(model, 'Payjoy', 'Infinix')));
+
+            // Motorola
+            const gridMotorola = document.getElementById('grid-payjoy-motorola');
+            gridMotorola.innerHTML = '';
+            payjoyMotorolaModels.forEach(model => gridMotorola.appendChild(createModelCard(model, 'Payjoy', 'Motorola')));
+        }
+
+        // Renderiza os modelos da seção Conta Google Samsung
+        function renderSamsungModels() {
+            const grid = document.getElementById('samsung-models-grid');
+            const emptyState = document.getElementById('no-samsung-found');
+            grid.innerHTML = '';
+
+            const normalized = samsungSearchQuery.toLowerCase().trim();
+            const filtered = samsungFrpModels.filter(item => {
+                const matchCat = currentSamsungFilter === 'all' || item.category === currentSamsungFilter;
+                const matchText = item.name.toLowerCase().includes(normalized);
+                return matchCat && matchText;
+            });
+
+            if (filtered.length === 0) {
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+                filtered.forEach(item => {
+                    grid.appendChild(createModelCard(item.name, 'Conta Google Samsung', item.badge));
+                });
+            }
+        }
+
+        // Preenche datalist de autocompletar modelos no formulário
+        function populateDatalist() {
+            const datalist = document.getElementById('models-datalist');
+            const allModels = [
+                ...payjoyRealmeModels,
+                ...payjoyInfinixModels,
+                ...payjoyMotorolaModels,
+                ...samsungFrpModels.map(s => s.name)
+            ];
+            allModels.forEach(modelName => {
+                const opt = document.createElement('option');
+                opt.value = modelName;
+                datalist.appendChild(opt);
+            });
+        }
+
+        // Seleciona serviço e modelo e rola até o formulário
+        function selectServiceAndModel(serviceName, modelName) {
+            const serviceSelect = document.getElementById('service-type');
+            const modelInput = document.getElementById('client-model');
+
+            serviceSelect.value = serviceName;
+            modelInput.value = modelName;
+            updateLivePreview();
+
+            document.getElementById('agendar').scrollIntoView({ behavior: 'smooth' });
+            showToast('Selecionado!', `${serviceName} — ${modelName} preenchido abaixo.`);
+        }
+
+        // Checklist interativo de requisitos
+        function toggleReqCard(cardElement) {
+            const isChecked = cardElement.classList.toggle('border-hydra-neon');
+            cardElement.classList.toggle('bg-hydra-darkGreen/40');
+            
+            const badge = cardElement.querySelector('.req-badge');
+            if (isChecked) {
+                badge.classList.remove('border-gray-600', 'text-transparent');
+                badge.classList.add('border-hydra-neon', 'bg-hydra-neon', 'text-black');
+            } else {
+                badge.classList.add('border-gray-600', 'text-transparent');
+                badge.classList.remove('border-hydra-neon', 'bg-hydra-neon', 'text-black');
+            }
+        }
+
+        // Atualiza prévia da mensagem do WhatsApp
+        function updateLivePreview() {
+            const name = document.getElementById('client-name').value.trim() || '(Seu Nome)';
+            const service = document.getElementById('service-type').value;
+            const model = document.getElementById('client-model').value.trim() || '(Informe o modelo)';
+
+            generatedMessageText = `Olá HYDRA UNLOCK! Gostaria de solicitar um atendimento remoto.\n\n` +
+                `• Nome: ${name}\n` +
+                `• Serviço: ${service}\n` +
+                `• Aparelho: ${model}\n` +
+                `• Requisitos: Computador/notebook com internet, cabo USB original e aparelho em mãos\n\n` +
+                `Estou ciente de que todo o processo é realizado em chamada de vídeo desde o começo ao fim, com pagamento durante o processo.`;
+
+            document.getElementById('message-preview').textContent = generatedMessageText;
+        }
+
+        // Listeners
+        function setupEventListeners() {
+            // Menu Mobile
+            document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+                document.getElementById('mobile-menu').classList.toggle('hidden');
+            });
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    document.getElementById('mobile-menu').classList.add('hidden');
+                });
+            });
+
+            // Abas de Marcas na Seção Payjoy
+            document.querySelectorAll('.payjoy-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    document.querySelectorAll('.payjoy-tab').forEach(t => {
+                        t.classList.remove('bg-hydra-neon', 'text-black', 'font-bold', 'shadow-neon-sm');
+                        t.classList.add('bg-hydra-bg', 'border', 'border-hydra-border', 'text-gray-300', 'font-semibold');
+                    });
+                    tab.classList.remove('bg-hydra-bg', 'border', 'border-hydra-border', 'text-gray-300', 'font-semibold');
+                    tab.classList.add('bg-hydra-neon', 'text-black', 'font-bold', 'shadow-neon-sm');
+
+                    const targetBrand = tab.getAttribute('data-brand');
+                    document.querySelectorAll('.payjoy-panel').forEach(panel => panel.classList.add('hidden'));
+                    document.getElementById(`payjoy-panel-${targetBrand}`).classList.remove('hidden');
+                });
+            });
+
+            // Filtros de texto Realme e Infinix
+            document.getElementById('search-realme').addEventListener('input', (e) => {
+                renderPayjoyGrids(e.target.value, document.getElementById('search-infinix').value);
+            });
+            document.getElementById('search-infinix').addEventListener('input', (e) => {
+                renderPayjoyGrids(document.getElementById('search-realme').value, e.target.value);
+            });
+
+            // Busca e Filtros Conta Google Samsung
+            const samsungInput = document.getElementById('samsung-search');
+            const clearSamsungBtn = document.getElementById('clear-samsung-search');
+
+            samsungInput.addEventListener('input', (e) => {
+                samsungSearchQuery = e.target.value;
+                clearSamsungBtn.classList.toggle('hidden', samsungSearchQuery.length === 0);
+                renderSamsungModels();
+            });
+
+            clearSamsungBtn.addEventListener('click', () => {
+                samsungSearchQuery = '';
+                samsungInput.value = '';
+                clearSamsungBtn.classList.add('hidden');
+                renderSamsungModels();
+            });
+
+            document.querySelectorAll('.samsung-filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.samsung-filter-btn').forEach(b => {
+                        b.classList.remove('bg-hydra-neon', 'text-black', 'font-bold');
+                        b.classList.add('bg-hydra-bg', 'border', 'border-hydra-border', 'text-gray-300', 'font-semibold');
+                    });
+                    btn.classList.remove('bg-hydra-bg', 'border', 'border-hydra-border', 'text-gray-300', 'font-semibold');
+                    btn.classList.add('bg-hydra-neon', 'text-black', 'font-bold');
+
+                    currentSamsungFilter = btn.getAttribute('data-filter');
+                    renderSamsungModels();
+                });
+            });
+
+            // Atualização ao vivo do formulário
+            ['client-name', 'service-type', 'client-model'].forEach(id => {
+                document.getElementById(id).addEventListener('input', updateLivePreview);
+                document.getElementById(id).addEventListener('change', updateLivePreview);
+            });
+
+            // Submissão do Ticket
+            document.getElementById('ticket-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                updateLivePreview();
+                const code = Math.floor(1000 + Math.random() * 9000);
+                document.getElementById('ticket-id').textContent = `#HYDRA-${code}`;
+                const badge = document.getElementById('ticket-status');
+                badge.textContent = 'Pronto para Envio';
+                badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-hydra-neon/20 text-hydra-neon border border-hydra-neon/50';
+                showToast('Protocolo Gerado!', 'Agora clique em "Enviar no WhatsApp Agora".');
+            });
+
+            // Configurações Admin
+            document.getElementById('admin-settings-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const phone = document.getElementById('cfg-whatsapp').value.replace(/\D/g, '');
+                const yt = document.getElementById('cfg-youtube').value.trim();
+
+                if (phone) {
+                    siteConfig.whatsapp = phone;
+                    localStorage.setItem('hydra_whatsapp', phone);
+                }
+                if (yt) {
+                    siteConfig.youtube = yt;
+                    localStorage.setItem('hydra_youtube', yt);
+                }
+                applySavedConfig();
+                toggleAdminModal();
+                showToast('Configurações Salvas!', 'WhatsApp e link do YouTube atualizados.');
+            });
+        }
+
+        function handleWhatsAppClick(event) {
+            event.preventDefault();
+            const name = document.getElementById('client-name').value.trim();
+            const model = document.getElementById('client-model').value.trim();
+
+            if (!name || !model) {
+                showToast('Campos obrigatórios', 'Preencha seu nome e o modelo do aparelho antes de enviar.', true);
+                document.getElementById('client-name').focus();
+                return false;
+            }
+
+            updateLivePreview();
+            const waUrl = `https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(generatedMessageText)}`;
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+            return false;
+        }
+
+        function copyTicketMessage() {
+            updateLivePreview();
+            const textArea = document.createElement('textarea');
+            textArea.value = generatedMessageText;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-9999px';
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Copiado!', 'Mensagem pronta copiada para a área de transferência.');
+            } catch (err) {
+                showToast('Erro', 'Não foi possível copiar automaticamente.', true);
+            }
+            document.body.removeChild(textArea);
+        }
+
+        function toggleAdminModal() {
+            const modal = document.getElementById('admin-modal');
+            modal.classList.toggle('hidden');
+            if (!modal.classList.contains('hidden')) {
+                document.getElementById('cfg-whatsapp').value = siteConfig.whatsapp;
+                document.getElementById('cfg-youtube').value = siteConfig.youtube;
+            }
+        }
+
+        function applySavedConfig() {
+            const ytBtn = document.getElementById('channel-subscribe-btn');
+            if (ytBtn) ytBtn.href = siteConfig.youtube;
+        }
+
+        let toastTimeout;
+        function showToast(title, message, isWarning = false) {
+            const toast = document.getElementById('toast');
+            const toastTitle = document.getElementById('toast-title');
+            const toastMsg = document.getElementById('toast-msg');
+            const toastIcon = document.getElementById('toast-icon');
+
+            toastTitle.textContent = title;
+            toastMsg.textContent = message;
+
+            if (isWarning) {
+                toastTitle.className = 'font-bold text-sm text-yellow-400';
+                toastIcon.className = 'fa-solid fa-triangle-exclamation text-yellow-400 text-xl';
+            } else {
+                toastTitle.className = 'font-bold text-sm text-hydra-neon';
+                toastIcon.className = 'fa-solid fa-circle-check text-hydra-neon text-xl';
+            }
+
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3500);
+        }
+    </script>
+</body>
+</html>
