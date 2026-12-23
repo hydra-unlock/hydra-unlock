@@ -1020,8 +1020,8 @@
             "Redmi Note 14", "Redmi Note 14 5G", "Redmi Note 14 Pro", "Redmi Note 14 Pro 5G", "Redmi Note 14 Pro+ 5G", "Redmi Note 13", "Redmi Note 13 5G",
             "Redmi Note 13 Pro", "Redmi Note 13 Pro 5G", "Redmi Note 13 Pro+ 5G", "Redmi Note 12", "Redmi Note 12 5G",
             "Redmi Note 12S", "Redmi Note 12 Pro", "Redmi Note 12 Pro 5G", "Redmi Note 12 Pro+ 5G", "Redmi 14C",
-            "Redmi 13", "Redmi 13C", "Redmi 12", "Redmi 12C", "POCO X7",
-            "POCO X7 Pro", "POCO C75", "Poco C85        "
+            "Redmi 13", "Redmi 13C", "Redmi 12", "Redmi 12C", "Poco X7",
+            "POCO X7 Pro", "POCO C75", "Poco C85"
         ];
 
         const payjoyInfinixModels = [
@@ -1115,6 +1115,13 @@
             payjoyRealmeModels
                 .filter(m => m.toLowerCase().includes(realmeFilter.toLowerCase().trim()))
                 .forEach(model => gridRealme.appendChild(createModelCard(model, 'Payjoy', 'Realme')));
+            
+            // Realme
+            const gridRealme = document.getElementById('grid-payjoy-realme');
+            gridRealme.innerHTML = '';
+            payjoyXiaomiModels
+                .filter(m => m.toLowerCase().includes(xiaoamiFilter.toLowerCase().trim()))
+                .forEach(model => gridRealme.appendChild(createModelCard(model, 'Payjoy', 'Xiaomi')));
 
             // Infinix
             const gridInfinix = document.getElementById('grid-payjoy-infinix');
