@@ -150,7 +150,7 @@
 
         <!-- Menu Mobile Dropdown -->
         <div id="mobile-menu" class="hidden xl:hidden bg-hydra-card border-b border-hydra-border px-4 pt-2 pb-5 space-y-1.5">
-            <a href="#payjoy" class="mobile-nav-link block py-2.5 px-3 rounded-lg hover:bg-hydra-darkGreen text-gray-200 font-medium">1. Payjoy (Realme, Infinix, Motorola, Oppo/TCL)</a>
+            <a href="#payjoy" class="mobile-nav-link block py-2.5 px-3 rounded-lg hover:bg-hydra-darkGreen text-gray-200 font-medium">1. Payjoy (Realme, Xiaomi, Infinix, Motorola, Oppo/TCL)</a>
             <a href="#dimo" class="mobile-nav-link block py-2.5 px-3 rounded-lg hover:bg-hydra-darkGreen text-gray-200 font-medium">2. DIMO (Definitivo e Parcial)</a>
             <a href="#mdm-motorola" class="mobile-nav-link block py-2.5 px-3 rounded-lg hover:bg-hydra-darkGreen text-gray-200 font-medium">3. MDM Tela Branca Motorola</a>
             <a href="#conta-google-samsung" class="mobile-nav-link block py-2.5 px-3 rounded-lg hover:bg-hydra-darkGreen text-gray-200 font-medium">4. Conta Google Samsung</a>
@@ -179,7 +179,7 @@
                     </h1>
 
                     <p class="text-gray-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-                        Atendimento remoto profissional para <strong class="text-white">Realme, Infinix, Motorola, Oppo, TCL e Samsung</strong>. Escolha o serviço e o modelo do seu aparelho nas seções abaixo para iniciar seu atendimento com total segurança.
+                        Atendimento remoto profissional para <strong class="text-white">Realme, Xiaomi, Infinix, Motorola, Oppo, TCL e Samsung</strong>. Escolha o serviço e o modelo do seu aparelho nas seções abaixo para iniciar seu atendimento com total segurança.
                     </p>
 
                     <!-- Atalhos Rápidos para as Seções de Serviços -->
@@ -239,7 +239,7 @@
                             </div>
                             <div class="bg-hydra-bg border border-hydra-border rounded-xl p-3 text-center">
                                 <span class="block font-display font-bold text-hydra-neon text-sm">MULTI-MARCAS</span>
-                                <span class="text-gray-400 text-[11px]">Samsung, Moto, Realme, Infinix</span>
+                                <span class="text-gray-400 text-[11px]">Samsung, Moto, Realme, Xiaomi</span>
                             </div>
                         </div>
                     </div>
@@ -280,7 +280,10 @@
                     <!-- Abas de Marcas -->
                     <div class="flex flex-wrap gap-2" id="payjoy-brand-tabs">
                         <button type="button" data-brand="realme" class="payjoy-tab active px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-hydra-neon text-black shadow-neon-sm transition-all">
-                            Realme (23)
+                            Realme (25)
+                        </button>
+                        <button type="button" data-brand="xiaomi" class="payjoy-tab px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-hydra-bg border border-hydra-border text-gray-300 hover:border-hydra-neon transition-all">
+                            Xiaomi (25)
                         </button>
                         <button type="button" data-brand="infinix" class="payjoy-tab px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-hydra-bg border border-hydra-border text-gray-300 hover:border-hydra-neon transition-all">
                             Infinix (16)
@@ -304,6 +307,18 @@
                         <input type="text" id="search-realme" placeholder="Filtrar modelo Realme..." class="bg-hydra-bg border border-hydra-border focus:border-hydra-neon text-white text-xs sm:text-sm rounded-xl px-4 py-2.5 outline-none w-full sm:w-64">
                     </div>
                     <div id="grid-payjoy-realme" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3"></div>
+                </div>
+
+                <!-- Sub-seção XIAOMI -->
+                <div id="payjoy-panel-xiaomi" class="payjoy-panel hidden">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                        <h4 class="font-display font-bold text-lg text-hydra-neon flex items-center gap-2">
+                            <i class="fa-solid fa-mobile-screen-button"></i>
+                            <span>Aparelhos Compatíveis — Xiaomi</span>
+                        </h4>
+                        <input type="text" id="search-xiaomi" placeholder="Filtrar modelo Xiaomi..." class="bg-hydra-bg border border-hydra-border focus:border-hydra-neon text-white text-xs sm:text-sm rounded-xl px-4 py-2.5 outline-none w-full sm:w-64">
+                    </div>
+                    <div id="grid-payjoy-xiaomi" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3"></div>
                 </div>
 
                 <!-- Sub-seção INFINIX -->
@@ -1016,12 +1031,12 @@
             "Realme C73", "Realme C71", "Realme C71 5G"
         ];
 
-         const payjoyXiaomiModels = [
+        const payjoyXiaomiModels = [
             "Redmi Note 14", "Redmi Note 14 5G", "Redmi Note 14 Pro", "Redmi Note 14 Pro 5G", "Redmi Note 14 Pro+ 5G", "Redmi Note 13", "Redmi Note 13 5G",
             "Redmi Note 13 Pro", "Redmi Note 13 Pro 5G", "Redmi Note 13 Pro+ 5G", "Redmi Note 12", "Redmi Note 12 5G",
             "Redmi Note 12S", "Redmi Note 12 Pro", "Redmi Note 12 Pro 5G", "Redmi Note 12 Pro+ 5G", "Redmi 14C",
-            "Redmi 13", "Redmi 13C", "Redmi 12", "Redmi 12C", "Poco X7",
-            "POCO X7 Pro", "POCO C75", "Poco C85"
+            "Redmi 13", "Redmi 13C", "Redmi 12", "Redmi 12C", "POCO X7",
+            "POCO X7 Pro", "POCO C75", "POCO C85"
         ];
 
         const payjoyInfinixModels = [
@@ -1108,7 +1123,7 @@
         }
 
         // Renderiza os grids da seção Payjoy
-        function renderPayjoyGrids(realmeFilter = '', infinixFilter = '') {
+        function renderPayjoyGrids(realmeFilter = '', infinixFilter = '', xiaomiFilter = '') {
             // Realme
             const gridRealme = document.getElementById('grid-payjoy-realme');
             gridRealme.innerHTML = '';
@@ -1118,9 +1133,9 @@
             
             // Xiaomi
             const gridXiaomi = document.getElementById('grid-payjoy-xiaomi');
-            gridRealme.innerHTML = '';
+            gridXiaomi.innerHTML = '';
             payjoyXiaomiModels
-                .filter(m => m.toLowerCase().includes(xiaoamiFilter.toLowerCase().trim()))
+                .filter(m => m.toLowerCase().includes(xiaomiFilter.toLowerCase().trim()))
                 .forEach(model => gridXiaomi.appendChild(createModelCard(model, 'Payjoy', 'Xiaomi')));
 
             // Infinix
@@ -1164,6 +1179,7 @@
             const datalist = document.getElementById('models-datalist');
             const allModels = [
                 ...payjoyRealmeModels,
+                ...payjoyXiaomiModels,
                 ...payjoyInfinixModels,
                 ...payjoyMotorolaModels,
                 ...samsungFrpModels.map(s => s.name)
@@ -1247,13 +1263,17 @@
                 });
             });
 
-            // Filtros de texto Realme e Infinix
-            document.getElementById('search-realme').addEventListener('input', (e) => {
-                renderPayjoyGrids(e.target.value, document.getElementById('search-infinix').value);
-            });
-            document.getElementById('search-infinix').addEventListener('input', (e) => {
-                renderPayjoyGrids(document.getElementById('search-realme').value, e.target.value);
-            });
+            // Filtros de texto Realme, Xiaomi e Infinix
+            const syncPayjoyFilters = () => {
+                renderPayjoyGrids(
+                    document.getElementById('search-realme').value,
+                    document.getElementById('search-infinix').value,
+                    document.getElementById('search-xiaomi').value
+                );
+            };
+            document.getElementById('search-realme').addEventListener('input', syncPayjoyFilters);
+            document.getElementById('search-infinix').addEventListener('input', syncPayjoyFilters);
+            document.getElementById('search-xiaomi').addEventListener('input', syncPayjoyFilters);
 
             // Busca e Filtros Conta Google Samsung
             const samsungInput = document.getElementById('samsung-search');
