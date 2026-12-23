@@ -1116,12 +1116,12 @@
                 .filter(m => m.toLowerCase().includes(realmeFilter.toLowerCase().trim()))
                 .forEach(model => gridRealme.appendChild(createModelCard(model, 'Payjoy', 'Realme')));
             
-            // Realme
-            const gridRealme = document.getElementById('grid-payjoy-realme');
+            // Xiaomi
+            const gridXiaomi = document.getElementById('grid-payjoy-xiaomi');
             gridRealme.innerHTML = '';
             payjoyXiaomiModels
                 .filter(m => m.toLowerCase().includes(xiaoamiFilter.toLowerCase().trim()))
-                .forEach(model => gridRealme.appendChild(createModelCard(model, 'Payjoy', 'Xiaomi')));
+                .forEach(model => gridXiaomi.appendChild(createModelCard(model, 'Payjoy', 'Xiaomi')));
 
             // Infinix
             const gridInfinix = document.getElementById('grid-payjoy-infinix');
